@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layout Hub — Browse & Copy Beautiful UI Layouts</title>
+  <meta name="description" content="Browse a curated library of responsive UI layouts. Select your tech stack (Tailwind, Bootstrap, MUI, shadcn) and copy production-ready code instantly." />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">L</div>
+      <div class="logo-text">
+        Layout Hub
+        <span class="logo-tag">Beta</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <!-- Search Bar -->
+      <div class="search-bar-wrapper">
+        <input
+          type="text"
+          class="search-input"
+          id="global-search"
+          placeholder="Search layouts..."
+          autocomplete="off"
+        />
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+
+      <!-- Global Tech Stack Preference Selector -->
+      <div class="global-tech-pill-container" id="global-tech-selector" role="group" aria-label="Tech stack preference">
+        <button class="global-tech-pill active" data-stack="html-tailwind" id="pill-html-tailwind">Tailwind</button>
+        <button class="global-tech-pill" data-stack="react-tailwind" id="pill-react-tailwind">React</button>
+        <button class="global-tech-pill" data-stack="bootstrap" id="pill-bootstrap">Bootstrap</button>
+        <button class="global-tech-pill" data-stack="react-mui" id="pill-react-mui">MUI</button>
+        <button class="global-tech-pill" data-stack="react-shadcn" id="pill-react-shadcn">shadcn</button>
+      </div>
+
+      <!-- Theme Toggle -->
+      <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+        <i class="fa-solid fa-moon" id="theme-toggle-icon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Tech Stack Bar (visible only on mobile) -->
+  <div class="mobile-stack-bar" id="mobile-stack-bar" role="group" aria-label="Tech stack preference">
+    <button class="global-tech-pill active" data-stack="html-tailwind" id="mobile-pill-html-tailwind">Tailwind</button>
+    <button class="global-tech-pill" data-stack="react-tailwind" id="mobile-pill-react-tailwind">React + Tailwind</button>
+    <button class="global-tech-pill" data-stack="bootstrap" id="mobile-pill-bootstrap">Bootstrap 5</button>
+    <button class="global-tech-pill" data-stack="react-mui" id="mobile-pill-react-mui">MUI</button>
+    <button class="global-tech-pill" data-stack="react-shadcn" id="mobile-pill-react-shadcn">shadcn/ui</button>
+  </div>
+
+  <!-- ============ MAIN BODY ============ -->
+  <div class="main-wrapper">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Category Filter -->
+      <div class="category-list-section">
+        <p class="sidebar-section-title">Categories</p>
+        <div class="category-list" id="category-list" role="list">
+          <div class="category-item active" data-category="all" role="listitem" tabindex="0" id="cat-all">
+            <i class="fa-solid fa-grip"></i>
+            <span>All Layouts</span>
+          </div>
+          <div class="category-item" data-category="navigation" role="listitem" tabindex="0" id="cat-navigation">
+            <i class="fa-solid fa-bars"></i>
+            <span>Navigation</span>
+          </div>
+          <div class="category-item" data-category="hero" role="listitem" tabindex="0" id="cat-hero">
+            <i class="fa-solid fa-rocket"></i>
+            <span>Hero Sections</span>
+          </div>
+          <div class="category-item" data-category="grids" role="listitem" tabindex="0" id="cat-grids">
+            <i class="fa-solid fa-table-cells-large"></i>
+            <span>Grids &amp; Cards</span>
+          </div>
+          <div class="category-item" data-category="dashboards" role="listitem" tabindex="0" id="cat-dashboards">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Dashboards</span>
+          </div>
+          <div class="category-item" data-category="footers" role="listitem" tabindex="0" id="cat-footers">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Footers</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stack Filter Labels -->
+      <div>
+        <p class="sidebar-section-title">Tech Stacks</p>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: var(--text-secondary);">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; display: inline-block;"></span>
+            Tailwind CSS
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: var(--text-secondary);">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #61dafb; display: inline-block;"></span>
+            React + Tailwind
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: var(--text-secondary);">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #7952b3; display: inline-block;"></span>
+            Bootstrap 5
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: var(--text-secondary);">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #0081cb; display: inline-block;"></span>
+            Material UI
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: var(--text-secondary);">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #18181b; border: 1px solid rgba(255,255,255,0.2); display: inline-block;"></span>
+            shadcn/ui
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Summary -->
+      <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+        <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+            <span style="color: var(--text-muted);">Total Layouts</span>
+            <span style="color: var(--text-accent); font-weight: 700;" id="stat-total">5</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+            <span style="color: var(--text-muted);">Tech Stacks</span>
+            <span style="color: var(--text-accent); font-weight: 700;">5</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+            <span style="color: var(--text-muted);">Code Snippets</span>
+            <span style="color: var(--text-accent); font-weight: 700;" id="stat-snippets">25</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ CONTENT AREA ============ -->
+    <div class="content-area">
+      <!-- Content Header -->
+      <div class="content-header">
+        <div class="content-title-area">
+          <h2 id="content-title">All Layouts</h2>
+          <p id="content-description">Browse and copy ready-to-use UI layouts for your preferred tech stack.</p>
+        </div>
+        <div class="layout-count-badge" id="layout-count">5 layouts</div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="cards-grid" id="cards-grid"></div>
+
+      <!-- Empty State (hidden by default) -->
+      <div class="empty-state" id="empty-state" style="display: none;">
+        <div class="empty-state-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <h3>No layouts found</h3>
+        <p>Try adjusting your search or changing the category filter.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SITE FOOTER ============ -->
+  <footer class="main-footer">
+    <div>
+      <p style="color: var(--text-secondary); margin-bottom: 2rem;">Browse and copy ready-to-use UI layouts for your preferred tech stack.</p>
+      <strong style="color: var(--text-primary);">Layout Hub</strong>
+    </div>
+    <div class="footer-links">
+      <a href="#" id="footer-github">GitHub</a>
+      <a href="#" id="footer-docs">Docs</a>
+      <a href="#" id="footer-about">About</a>
+    </div>
+  </footer>
+
+</div><!-- /#app -->
+
+<!-- ============ PREVIEW DRAWER ============ -->
+<div class="drawer-backdrop" id="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="drawer-container" id="drawer-container">
+
+    <!-- Drawer Header -->
+    <div class="drawer-header">
+      <div class="drawer-title-wrapper">
+        <h3 class="drawer-title" id="drawer-title">Layout Preview</h3>
+        <p class="drawer-subtitle" id="drawer-subtitle">Interactive code + responsive viewport preview</p>
+      </div>
+      <button class="drawer-close-btn" id="drawer-close-btn" aria-label="Close preview drawer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="drawer-body" id="drawer-body">
+
+      <!-- Live Preview Panel -->
+      <div>
+        <div class="preview-section-header">
+          <span class="section-label">
+            <i class="fa-solid fa-eye" style="color: var(--accent-primary);"></i>
+            Live Preview
+          </span>
+          <div class="viewport-toggle-container" id="viewport-toggle" role="group" aria-label="Viewport size">
+            <button class="viewport-btn active" data-viewport="desktop" id="vp-desktop">
+              <i class="fa-solid fa-desktop"></i>
+              <span>Desktop</span>
+            </button>
+            <button class="viewport-btn" data-viewport="tablet" id="vp-tablet">
+              <i class="fa-solid fa-tablet-screen-button"></i>
+              <span>Tablet</span>
+            </button>
+            <button class="viewport-btn" data-viewport="mobile" id="vp-mobile">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <span>Mobile</span>
+            </button>
+          </div>
+        </div>
+        <div class="preview-viewport-wrapper desktop" id="preview-viewport-wrapper">
+          <iframe class="preview-iframe" id="preview-iframe" title="Layout preview sandbox" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+      </div>
+
+      <!-- Code Section -->
+      <div>
+        <div class="code-section-header">
+          <span class="section-label">
+            <i class="fa-solid fa-code" style="color: var(--accent-primary);"></i>
+            Code Snippet
+          </span>
+
+          <!-- Tech Stack Tabs -->
+          <div class="tech-tabs" id="drawer-tech-tabs" role="tablist" aria-label="Tech stack code">
+            <button class="tech-tab active" data-stack="html-tailwind" role="tab" id="tab-html-tailwind">Tailwind</button>
+            <button class="tech-tab" data-stack="react-tailwind" role="tab" id="tab-react-tailwind">React</button>
+            <button class="tech-tab" data-stack="bootstrap" role="tab" id="tab-bootstrap">Bootstrap</button>
+            <button class="tech-tab" data-stack="react-mui" role="tab" id="tab-react-mui">MUI</button>
+            <button class="tech-tab" data-stack="react-shadcn" role="tab" id="tab-react-shadcn">shadcn</button>
+          </div>
+        </div>
+
+        <!-- Code Block -->
+        <div class="code-container-box">
+          <div class="code-header-bar">
+            <span class="file-name-info">
+              <i class="fa-solid fa-file-code" style="color: var(--accent-primary);"></i>
+              <span id="code-file-name">layout.html</span>
+            </span>
+            <div class="code-action-buttons">
+              <button class="code-panel-btn" id="copy-code-btn">
+                <i class="fa-regular fa-copy"></i>
+                Copy Code
+              </button>
+            </div>
+          </div>
+          <div class="code-pre-container">
+            <pre><code id="code-display-block"></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout Description Panel -->
+      <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem;">
+          <i class="fa-solid fa-circle-info" style="color: var(--accent-primary);"></i>
+          <span class="section-label">About this layout</span>
+        </div>
+        <p id="drawer-description" style="font-size: 0.875rem; line-height: 1.6; color: var(--text-secondary);"></p>
+        <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;" id="drawer-tags-container"></div>
+      </div>
+
+    </div><!-- /.drawer-body -->
+  </div><!-- /.drawer-container -->
+</div><!-- /.drawer-backdrop -->
+
+<!-- ============ TOAST NOTIFICATION ============ -->
+<div class="toast-notification" id="toast-notification" role="alert" aria-live="polite">
+  <span class="toast-icon"><i class="fa-solid fa-check-circle"></i></span>
+  <span class="toast-message" id="toast-message">Code copied to clipboard!</span>
+</div>
+
+<!-- Scripts -->
+<script src="layouts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
